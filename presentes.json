@@ -43,19 +43,16 @@
   "emily": [],
   "felipe": [],
   "flavia": [],
-  "giovane": {
-    "pedidos": [
-      {
-        "presente": "Sapatênis casual, número 45",
-        "link": "https://www.mercadolivre.com.br/tenis-sapatenis-casual-lancamento-original-barato-promocao/up/MLBU3803023108?pdp_filters=item_id%3AMLB6258385182&matt_tool=38524122&ua=WgFR5Q50JBjZQK4C_lI2vx69IE74OPylVUZNeo-0Qld5EFXR#origin=whatsapp&sid=whatsapp&wid=MLB6258385182"
-      },
-      {
-        "presente": "Combo Eudora H-Flow (desodorante colônia 100 ml e antitranspirante aerossol 125 ml)",
-        "link": "https://www.eudora.com.br/produto/combo-eudora-h-flow-desodorante-colonia-100ml-desodorante-antitranspirante-aerosol-125ml?utm_source=compartilhar&utm_medium=site&utm_campaign=aon"
-      }
-    ],
-    "obs": "A avó dele revende Eudora, então dá para comprar o combo com ela."
-  },
+  "giovane": [
+    {
+      "presente": "Sapatênis casual, número 45",
+      "link": "https://www.mercadolivre.com.br/tenis-sapatenis-casual-lancamento-original-barato-promocao/up/MLBU3803023108?pdp_filters=item_id%3AMLB6258385182&matt_tool=38524122&ua=WgFR5Q50JBjZQK4C_lI2vx69IE74OPylVUZNeo-0Qld5EFXR#origin=whatsapp&sid=whatsapp&wid=MLB6258385182"
+    },
+    {
+      "presente": "Combo Eudora H-Flow (desodorante colônia 100 ml e antitranspirante aerossol 125 ml)",
+      "link": "https://www.eudora.com.br/produto/combo-eudora-h-flow-desodorante-colonia-100ml-desodorante-antitranspirante-aerosol-125ml?utm_source=compartilhar&utm_medium=site&utm_campaign=aon"
+    }
+  ],
   "jennifer": [],
   "larissa": [],
   "lucas": [],
