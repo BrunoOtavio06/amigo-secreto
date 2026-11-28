@@ -430,3 +430,103 @@ export function pagina404(slugs) {
 </html>
 `;
 }
+
+// --- Lista de presentes -------------------------------------------------------
+// pessoas: [{ nome, foto: { src, gorro }, pedidos: [{ presente, link? }] }]
+
+const cssPresentes = /* css */ `
+  body.lista { display: block; padding-left: 16px; padding-right: 16px; }
+  .lista main { max-width: 600px; margin: 0 auto; text-align: left; padding: 28px 20px 12px; }
+  .lista h1 { text-align: center; }
+  .lista .lead { text-align: center; margin-bottom: 22px; }
+  .pessoas { list-style: none; margin: 0; padding: 0; }
+  .pessoa {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .retrato.mini { width: 80px; margin: 14px 0 0 4px; animation: none; transform: rotate(-2.5deg); }
+  .retrato.mini .moldura { padding: 5px; border-radius: 5px; background: repeating-linear-gradient(45deg, var(--red) 0 5px, #fff 5px 10px); }
+  .retrato.mini .foto { border-width: 2px; }
+  .retrato.mini .inicial { font-size: 36px; }
+  .retrato.mini .gorro { filter: drop-shadow(0 2px 2px rgba(60, 20, 10, .3)); }
+  .pessoa h2 {
+    margin: 2px 0 8px;
+    font-family: ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    line-height: 1.15;
+    color: var(--red);
+  }
+  .pedidos { margin: 0; padding-left: 1.2em; }
+  .pedidos.um { list-style: none; padding-left: 0; }
+  .pedidos li { margin: 0 0 10px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+  .pedidos li::marker { color: var(--muted); }
+  .pedidos a {
+    display: inline-block;
+    margin-top: 2px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .nada { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
+  .lista footer { text-align: center; }
+`;
+
+function dominio(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "link"; }
+}
+
+function retratoMini(p) {
+  const g = { ...GORRO_PADRAO, ...(p.foto.gorro || {}) };
+  const estilo = `left:${g.x}%;top:${g.y}%;width:${g.largura}%;transform:rotate(${g.giro}deg)`;
+  const dentro = p.foto.src
+    ? `<img src="${p.foto.src}" alt="" loading="lazy" decoding="async">`
+    : `<span class="inicial">${esc(p.nome.charAt(0).toUpperCase())}</span>`;
+  return `<figure class="retrato mini" aria-hidden="true">
+      <div class="moldura"><div class="quadro">
+        <div class="foto">${dentro}</div>
+        ${p.foto.gorro === false ? "" : `<div class="gorro" style="${estilo}">${gorroSvg}</div>`}
+      </div></div>
+    </figure>`;
+}
+
+function itemPedido(ped) {
+  const link = ped.link
+    ? `<br><a href="${esc(ped.link)}" target="_blank" rel="noopener noreferrer">Abrir link (${esc(dominio(ped.link))})</a>`
+    : "";
+  return `<li>${esc(ped.presente)}${link}</li>`;
+}
+
+export function paginaPresentes(pessoas, atualizadoEm) {
+  const itens = pessoas.map((p) => {
+    const corpo = p.pedidos.length
+      ? `<ol class="pedidos${p.pedidos.length === 1 ? " um" : ""}">${p.pedidos.map(itemPedido).join("")}</ol>`
+      : `<p class="nada">${esc(primeiroNome(p.nome))} ainda não pediu nenhum presente.</p>`;
+    return `<li class="pessoa">
+    ${retratoMini(p)}
+    <div>
+      <h2>${esc(p.nome)}</h2>
+      ${corpo}
+    </div>
+  </li>`;
+  }).join("\n  ");
+
+  return `${head("Lista de presentes · Família Carvalho", "O que cada um pediu no grupo do amigo secreto 🎁")
+    .replace("</style>", cssPresentes + "</style>")}
+<body class="lista">
+<main>
+  <h1>Lista de presentes</h1>
+  <p class="lead">O que cada um pediu no grupo do amigo secreto. Quando houver mais de uma opção, escolha a que preferir.</p>
+  <ul class="pessoas">
+  ${itens}
+  </ul>
+  <footer>Atualizada em ${esc(atualizadoEm)}</footer>
+</main>
+</body>
+</html>
+`;
+}

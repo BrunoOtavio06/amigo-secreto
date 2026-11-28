@@ -55,7 +55,7 @@ function ajustes() {
 
 // Devolve { src, gorro } para a página de quem tirou essa pessoa.
 // src é a foto já recortada em quadrado e embutida (data URI), ou null.
-export function carregarFoto(s) {
+export function carregarFoto(s, tamanho = LADO) {
   const aj = ajustes()[s] || {};
   const arquivo = acharFoto(s);
   if (!arquivo) return { src: null, gorro: aj.gorro ?? null };
@@ -75,7 +75,7 @@ export function carregarFoto(s) {
   const jpg = execFileSync("convert", [
     arquivo + "[0]", "-auto-orient",
     "-crop", `${lado}x${lado}+${x0}+${y0}`, "+repage",
-    "-resize", `${LADO}x${LADO}`,
+    "-resize", `${tamanho}x${tamanho}`,
     "-strip", "-quality", "80", "-sampling-factor", "4:2:0", "-interlace", "Plane",
     "jpg:-",
   ], { maxBuffer: 64 * 1024 * 1024 });
