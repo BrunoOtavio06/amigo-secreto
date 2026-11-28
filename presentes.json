@@ -1,22 +1,77 @@
 {
   "andreia": [],
-  "sandro": [],
+  "sandro": [
+    {
+      "presente": "Rádio portátil recarregável Livstar CNN 686 (AM/FM/SW, com entrada USB e SD e alça)",
+      "link": "https://a.co/d/0eRjzjEo"
+    },
+    {
+      "presente": "Camisa polo GG"
+    }
+  ],
   "ana": [],
-  "bruno": [],
+  "bruno": {
+    "pedidos": [
+      {
+        "presente": "Camiseta básica Reserva",
+        "link": "https://www.usereserva.com/camiseta-basica-brasa-pica-pau-bordado-0034603-014-79883/p"
+      },
+      {
+        "presente": "Camisa social listrada de manga longa (Riachuelo)",
+        "link": "https://www.riachuelo.com.br/produto/camisa-masculina-slim-listrada-manga-longa-azul-original-by-riachuelo-15833909_sku_sku_azul-claro"
+      },
+      {
+        "presente": "Camisa polo em jacquard (Renner)",
+        "link": "https://www.lojasrenner.com.br/p/camisa-polo-regular-em-jacquard-texturizada/-/A-929971324-br.lr?sku=929971367"
+      },
+      {
+        "presente": "Camisa de manga longa em piquet (Hering)",
+        "link": "https://www.hering.com.br/camisa-masculina-manga-longa-em-piquet-lzkp1esi/p"
+      }
+    ],
+    "obs": "Roupa básica para o trabalho, de preferência de algodão. Tamanho G (ou 4 nas camisas sociais)."
+  },
   "catarina": [],
-  "claudete": [],
+  "claudete": [
+    {
+      "presente": "Rádio portátil recarregável Livstar CNN 686 (AM/FM/SW, com entrada USB e SD e alça)",
+      "link": "https://a.co/d/0eRjzjEo"
+    }
+  ],
   "cleuza": [],
   "dete": [],
   "emily": [],
   "felipe": [],
   "flavia": [],
-  "giovane": [],
+  "giovane": {
+    "pedidos": [
+      {
+        "presente": "Sapatênis casual, número 45",
+        "link": "https://www.mercadolivre.com.br/tenis-sapatenis-casual-lancamento-original-barato-promocao/up/MLBU3803023108?pdp_filters=item_id%3AMLB6258385182&matt_tool=38524122&ua=WgFR5Q50JBjZQK4C_lI2vx69IE74OPylVUZNeo-0Qld5EFXR#origin=whatsapp&sid=whatsapp&wid=MLB6258385182"
+      },
+      {
+        "presente": "Combo Eudora H-Flow (desodorante colônia 100 ml e antitranspirante aerossol 125 ml)",
+        "link": "https://www.eudora.com.br/produto/combo-eudora-h-flow-desodorante-colonia-100ml-desodorante-antitranspirante-aerosol-125ml?utm_source=compartilhar&utm_medium=site&utm_campaign=aon"
+      }
+    ],
+    "obs": "A avó dele revende Eudora, então dá para comprar o combo com ela."
+  },
   "jennifer": [],
   "larissa": [],
   "lucas": [],
   "duda": [],
   "mateus": [],
-  "osvaldo": [],
+  "osvaldo": {
+    "pedidos": [
+      {
+        "presente": "Camiseta básica preta"
+      },
+      {
+        "presente": "Camisa polo de cor escura: azul, verde, cinza ou preta"
+      }
+    ],
+    "obs": "Tamanho EXG."
+  },
   "ricardo": [],
   "samuel": [],
   "theo": []

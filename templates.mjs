@@ -432,10 +432,11 @@ export function pagina404(slugs) {
 }
 
 // --- Lista de presentes -------------------------------------------------------
-// pessoas: [{ nome, foto: { src, gorro }, pedidos: [{ presente, link? }] }]
+// pessoas: [{ nome, foto: { src, gorro }, pedidos: [{ presente, link? }], obs? }]
 
 const cssPresentes = /* css */ `
-  body.lista { display: block; padding-left: 16px; padding-right: 16px; }
+  html:has(body.lista), body.lista { height: auto; }
+  body.lista { display: block; padding-left: 16px; padding-right: 16px; background-attachment: fixed; }
   .lista main { max-width: 600px; margin: 0 auto; text-align: left; padding: 28px 20px 12px; }
   .lista h1 { text-align: center; }
   .lista .lead { text-align: center; margin-bottom: 22px; }
@@ -472,19 +473,23 @@ const cssPresentes = /* css */ `
     font-weight: 600;
     text-underline-offset: 3px;
   }
+  .obs { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
   .nada { margin: 0; color: var(--muted); font-size: 15px; font-style: italic; }
   .lista footer { text-align: center; }
 `;
 
 function dominio(url) {
-  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "link"; }
+  try {
+    const h = new URL(url).hostname.replace(/^www\./, "");
+    return h === "a.co" || h === "amzn.to" ? "amazon.com.br" : h;
+  } catch { return "a loja"; }
 }
 
 function retratoMini(p) {
   const g = { ...GORRO_PADRAO, ...(p.foto.gorro || {}) };
   const estilo = `left:${g.x}%;top:${g.y}%;width:${g.largura}%;transform:rotate(${g.giro}deg)`;
   const dentro = p.foto.src
-    ? `<img src="${p.foto.src}" alt="" loading="lazy" decoding="async">`
+    ? `<img src="${p.foto.src}" alt="">`
     : `<span class="inicial">${esc(p.nome.charAt(0).toUpperCase())}</span>`;
   return `<figure class="retrato mini" aria-hidden="true">
       <div class="moldura"><div class="quadro">
@@ -496,7 +501,7 @@ function retratoMini(p) {
 
 function itemPedido(ped) {
   const link = ped.link
-    ? `<br><a href="${esc(ped.link)}" target="_blank" rel="noopener noreferrer">Abrir link (${esc(dominio(ped.link))})</a>`
+    ? `<br><a href="${esc(ped.link)}" target="_blank" rel="noopener noreferrer">Ver em ${esc(dominio(ped.link))}</a>`
     : "";
   return `<li>${esc(ped.presente)}${link}</li>`;
 }
@@ -504,7 +509,8 @@ function itemPedido(ped) {
 export function paginaPresentes(pessoas, atualizadoEm) {
   const itens = pessoas.map((p) => {
     const corpo = p.pedidos.length
-      ? `<ol class="pedidos${p.pedidos.length === 1 ? " um" : ""}">${p.pedidos.map(itemPedido).join("")}</ol>`
+      ? `<ol class="pedidos${p.pedidos.length === 1 ? " um" : ""}">${p.pedidos.map(itemPedido).join("")}</ol>` +
+        (p.obs ? `<p class="obs">${esc(p.obs)}</p>` : "")
       : `<p class="nada">${esc(primeiroNome(p.nome))} ainda não pediu nenhum presente.</p>`;
     return `<li class="pessoa">
     ${retratoMini(p)}

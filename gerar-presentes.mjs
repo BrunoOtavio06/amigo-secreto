@@ -10,6 +10,8 @@
 //     { "presente": "Livro Torto Arado" },
 //     { "presente": "Fone JBL Tune 520", "link": "https://..." }
 //   ]
+// Para acrescentar um recado (tamanho, cor...), use um objeto:
+//   "osvaldo": { "pedidos": [ ... ], "obs": "Tamanho EXG." }
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -33,12 +35,14 @@ for (const k of Object.keys(dados)) {
 
 const pessoas = nomes
   .map((nome) => {
-    const pedidos = dados[slug(nome)] || [];
+    const d = dados[slug(nome)] || [];
+    const pedidos = Array.isArray(d) ? d : d.pedidos || [];
+    const obs = Array.isArray(d) ? "" : d.obs || "";
     for (const p of pedidos) {
       if (!p.presente) falhar(`Pedido sem descrição para ${nome}.`);
       if (p.link && !/^https?:\/\//.test(p.link)) falhar(`Link inválido para ${nome}: ${p.link}`);
     }
-    return { nome, pedidos, foto: carregarFoto(slug(nome), 200) };
+    return { nome, pedidos, obs, foto: carregarFoto(slug(nome), 200) };
   })
   .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 

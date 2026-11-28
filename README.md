@@ -58,6 +58,33 @@ gorro na cabeça da pessoa em vez do canto da moldura, crie `fotos/ajustes.json`
 - `gorro`: posição em % do lado da foto (`x`, `y` = canto de cima à
   esquerda do gorro), `largura` em % e `giro` em graus. `false` tira o gorro.
 
+## Lista de presentes
+
+A página `/presentes` mostra, para todo mundo, a foto de cada pessoa com o gorro,
+o nome e o que ela pediu (com todas as opções e links). Quem ainda não pediu nada
+aparece com o aviso "ainda não pediu nenhum presente". A página não revela o sorteio.
+
+Os pedidos ficam em `presentes.json`, um item por pessoa (o link dela):
+
+```json
+{
+  "osvaldo": {
+    "pedidos": [
+      { "presente": "Camiseta básica preta" },
+      { "presente": "Rádio portátil", "link": "https://..." }
+    ],
+    "obs": "Tamanho EXG."
+  },
+  "ana": []
+}
+```
+
+Depois de mudar o arquivo, rode:
+
+```bash
+node gerar-presentes.mjs
+```
+
 ## Publicar
 
 **GitHub Pages:** suba o repositório, vá em *Settings → Pages → Deploy from a
