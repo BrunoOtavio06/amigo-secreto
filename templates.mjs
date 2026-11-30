@@ -432,7 +432,7 @@ export function pagina404(slugs) {
 }
 
 // --- Lista de presentes -------------------------------------------------------
-// pessoas: [{ nome, foto: { src, gorro }, pedidos: [{ presente, link? }], obs? }]
+// pessoas: [{ nome, foto: { src, gorro }, pedidos: [{ presente, link?, site? }], obs? }]
 
 const cssPresentes = /* css */ `
   html:has(body.lista), body.lista { height: auto; }
@@ -501,7 +501,7 @@ function retratoMini(p) {
 
 function itemPedido(ped) {
   const link = ped.link
-    ? `<br><a href="${esc(ped.link)}" target="_blank" rel="noopener noreferrer">Ver em ${esc(dominio(ped.link))}</a>`
+    ? `<br><a href="${esc(ped.link)}" target="_blank" rel="noopener noreferrer">Ver em ${esc(ped.site || dominio(ped.link))}</a>`
     : "";
   return `<li>${esc(ped.presente)}${link}</li>`;
 }

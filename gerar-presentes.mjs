@@ -12,6 +12,8 @@
 //   ]
 // Para acrescentar um recado (tamanho, cor...), use um objeto:
 //   "osvaldo": { "pedidos": [ ... ], "obs": "Tamanho EXG." }
+// Quando o link é encurtado (share.google, bit.ly...), "site" diz o nome que
+// aparece no botão: { "presente": "...", "link": "https://share.google/...", "site": "Noma" }
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
