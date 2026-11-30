@@ -1,5 +1,14 @@
 {
-  "andreia": [],
+  "andreia": {
+    "pedidos": [
+      {
+        "presente": "Perfume Kiss Me da Eudora, o do frasco de maçã",
+        "link": "https://www.eudora.com.br/eudora-kiss-me/perfumaria/",
+        "site": "eudora.com.br"
+      }
+    ],
+    "obs": "É o mesmo que o Samuel deu a ela no ano passado. A dona Claudete sabe qual é."
+  },
   "sandro": [
     {
       "presente": "Rádio portátil recarregável Livstar CNN 686 (AM/FM/SW, com entrada USB e SD e alça)",
