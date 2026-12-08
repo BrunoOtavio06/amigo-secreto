@@ -46,7 +46,16 @@
     ],
     "obs": "Roupa básica para o trabalho, de preferência de algodão. Tamanho G (ou 4 nas camisas sociais)."
   },
-  "catarina": [],
+  "catarina": [
+    {
+      "presente": "Perfume Kiss Me Cabernet da Eudora",
+      "link": "https://www.eudora.com.br/produto/eudora-kiss-me-cabernet-desodorante-colonia-50ml-v3/"
+    },
+    {
+      "presente": "Colar com pingente cravejado da Morana",
+      "link": "https://www.morana.com.br/colar-com-pingente-cravejado-1200228321/p"
+    }
+  ],
   "claudete": [
     {
       "presente": "Rádio portátil recarregável Livstar CNN 686 (AM/FM/SW, com entrada USB e SD e alça)",
@@ -133,6 +142,16 @@
     "obs": "Tamanho EXG."
   },
   "ricardo": [],
-  "samuel": [],
+  "samuel": {
+    "pedidos": [
+      {
+        "presente": "Camiseta larga para academia"
+      },
+      {
+        "presente": "Shorts para academia"
+      }
+    ],
+    "obs": "Tamanho XGG."
+  },
   "theo": []
 }
