@@ -55,7 +55,26 @@
   ],
   "cleuza": [],
   "dete": [],
-  "emily": [],
+  "emily": {
+    "pedidos": [
+      {
+        "presente": "Porta-joias preto",
+        "link": "https://meli.la/1qVCZgx",
+        "site": "Mercado Livre"
+      },
+      {
+        "presente": "Corrente Casal da Morana",
+        "link": "https://share.google/KBss89FDkZs7v7v9m",
+        "site": "Morana"
+      },
+      {
+        "presente": "Corrente Letra E da Morana, dourada",
+        "link": "https://www.morana.com.br/colar-letra-e-1203439911/p",
+        "site": "Morana"
+      }
+    ],
+    "obs": "Ela prefere o porta-joias. Se não conseguir, pode ser uma das correntes da Morana."
+  },
   "felipe": [],
   "flavia": [],
   "giovane": [
