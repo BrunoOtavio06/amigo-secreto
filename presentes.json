@@ -84,7 +84,28 @@
     ],
     "obs": "Ela prefere o porta-joias. Se não conseguir, pode ser uma das correntes da Morana."
   },
-  "felipe": [],
+  "felipe": [
+    {
+      "presente": "Chinelo Havaianas Brasil Logo marrom",
+      "link": "https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850_2673?variant=49509701714177",
+      "site": "Havaianas"
+    },
+    {
+      "presente": "Chinelo Havaianas Brasil Logo preto",
+      "link": "https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850-1069?variant=45614324613377",
+      "site": "Havaianas"
+    },
+    {
+      "presente": "Garrafa térmica",
+      "link": "https://br.shp.ee/QEUSQm3f",
+      "site": "Shopee"
+    },
+    {
+      "presente": "Kit de café",
+      "link": "https://br.shp.ee/onqsfWmh",
+      "site": "Shopee"
+    }
+  ],
   "flavia": [
     {
       "presente": "Combo Natura Ekos Maracujá: sabonete esfoliante 185 ml e óleo trifásico 200 ml",
