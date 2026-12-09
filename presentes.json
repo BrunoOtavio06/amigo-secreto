@@ -63,7 +63,12 @@
     }
   ],
   "cleuza": [],
-  "dete": [],
+  "dete": {
+    "pedidos": [
+      { "presente": "Blusa de manguinha no estilo das que ela costuma usar, de qualquer cor menos preta" }
+    ],
+    "obs": "Se acharem rosa, ela vai ficar feliz."
+  },
   "emily": {
     "pedidos": [
       {
