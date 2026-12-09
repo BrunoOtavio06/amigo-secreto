@@ -148,7 +148,14 @@
       "presente": "Protetor capilar leave-in da Ollie"
     }
   ],
-  "lucas": [],
+  "lucas": {
+    "pedidos": [
+      { "presente": "Camiseta ou blusa de manga longa preta, tamanho G" },
+      { "presente": "Camiseta oversized branca ou preta, tamanho G" },
+      { "presente": "Shorts ou bermuda preta, tamanho G ou 44" }
+    ],
+    "obs": "De preferência em lojas como Renner e Riachuelo."
+  },
   "duda": [
     {
       "presente": "Kit Antioxidante Pele Oleosa com Vitamina C (Noma)",
